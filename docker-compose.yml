@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: markdown-notes-postgres
+    environment:
+      POSTGRES_DB: markdown_notes
+      POSTGRES_USER: notes_app
+      POSTGRES_PASSWORD: notes_app_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - markdown_notes_postgres:/var/lib/postgresql/data
+
+volumes:
+  markdown_notes_postgres:
